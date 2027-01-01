@@ -1,0 +1,100 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gold Trade • XAUUSD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0e14;color:#eff3fc;font:15px/1.5 system-ui,sans-serif;--gold:#f4c76b;--line:#26303c;--dim:#98a7bb;--up:#46d4ac;--dn:#ff7685;color-scheme:dark}header{border-bottom:1px solid var(--line);background:#10151d}main,.bar{width:min(1320px,94%);margin:auto}.bar,.row,nav,.pair{display:flex;align-items:center;gap:12px}.bar,.row{justify-content:space-between}.bar{min-height:74px}.logo{font-size:21px;font-weight:700;letter-spacing:-.7px;display:flex;gap:10px;align-items:center}.gold,a{color:var(--gold)}button,input,select,.btn{font:inherit;color:inherit;background:#191f2a;border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-width:0}button,.btn,a{cursor:pointer;text-decoration:none}button:hover,.btn:hover,input:focus,select:focus{border-color:var(--gold)}nav button{background:none;border-color:transparent;color:var(--dim)}.active{color:var(--gold);background:#30291e}main{padding:26px 0 60px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.6px}h2{font-size:18px}small,label,.muted,footer{color:var(--dim);font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:18px;margin:20px 0}.card,dialog{background:#111821;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card+.card{margin-top:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}input,select{width:100%;margin-top:5px;background:#0c121a;font-size:16px;color:white}label{display:block}.wide{width:100%;margin-top:14px}.primary{background:var(--gold);color:#181713;font-weight:700}.buy{background:#153932;color:var(--up);border-color:#287d69}.sell{background:#43242d;color:var(--dn);border-color:#923d4a}.pair>*{flex:1}.pair{margin:14px 0}.up{color:var(--up)}.dn{color:var(--dn)}#chart{height:clamp(385px,51vh,620px);margin:15px -6px;position:relative;overflow:hidden}#chart iframe{width:100%;height:100%;border:0}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{padding:7px 11px;font-size:14px}.row{flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stats div,.panel{padding:13px;border-radius:10px;background:#0b1119;border:1px solid var(--line)}.stats b,.panel b{display:block;font:600 21px/1.6 ui-monospace,monospace}.panel{margin:14px 0}.meter{background:#293341;height:6px;border-radius:5px;margin:10px 0}.meter div{height:100%;background:var(--gold);border-radius:5px}dialog{width:min(450px,95%);color:inherit}dialog::backdrop{background:#000a}#checks label{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:inherit}#checks input{width:19px;height:19px;accent-color:var(--gold);margin:0}#checks span{margin-left:auto;color:var(--gold)}#entries article{border-top:1px solid var(--line);padding:16px 0}footer{text-align:center;margin-top:24px}summary{cursor:pointer;color:var(--dim);font-size:14px}details{margin:12px 0}#note{overflow-wrap:anywhere}#entries{overflow-wrap:anywhere}.chip{border:1px solid #67502b;background:#30291e;color:var(--gold);padding:4px 10px;border-radius:20px;font-size:12px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:12px 0}.card{padding:15px}#chart{height:420px}}@media(max-width:630px){nav{order:3;width:100%;gap:4px}nav button{flex:1}.stats{grid-template-columns:1fr 1fr}h1{font-size:22px}main{padding-top:16px}.bar{gap:6px}.logo{font-size:18px}#chart{height:345px}.row{gap:8px}.grid{margin-top:12px}#clock{font-size:12px}.tabs button{padding:8px 10px}}
+</style>
+<header><div class="bar"><div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><path fill="#f4c76b" d="M1 32 17 5h7L8 32zm12 0L26 10l4 7-9 15zm13 0 6-11 7 11z"/></svg>Gold Trade</div><nav><button id="desk" class="active">วางแผนเทรด</button><button id="journal">บันทึกการเทรด</button></nav><small id="clock"></small></div></header>
+<main><section id="home"><div class="row"><div><h1>XAUUSD <span class="gold">/</span> Gold Spot</h1><small>Gold vs US Dollar · USD / oz</small></div><div class="tabs"><button id="sample" class="active">กราฟจำลอง</button><button id="tv">TradingView ↗</button></div></div>
+<div class="grid"><div><div class="card"><div class="row"><div class="tabs" id="frames"></div><span id="source" class="chip"></span></div><div id="chart"></div><div class="row"><small id="caption"></small><a href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">เปิดกราฟเต็ม ↗</a></div></div>
+<div class="card"><div class="row"><h2>Setup Score <span class="gold" id="score"></span></h2><button id="review">ตรวจเงื่อนไข →</button></div><div class="meter"><div id="fill"></div></div><small id="status"></small></div></div>
+<div class="card" style="margin:0"><div class="row"><h2>แผนเทรด</h2><button id="clear">ล้างค่า</button></div>
+<div class="pair"><button id="buy" class="buy">↗ BUY</button><button id="sell">↘ SELL</button></div>
+<label>รูปแบบการเข้า<select id="model"><option>A · Trend Continuation</option><option>B · Liquidity Sweep Reversal</option><option>C · Breakout & Retest</option></select></label>
+<div class="fields" id="fields" style="margin-top:12px"></div>
+<details><summary>ต้นทุนและสัญญาของโบรกเกอร์</summary><div id="extras" class="fields"></div><small>ต้นทุนรวมต่อออนซ์ทั้งเปิดและปิด เช่น สเปรดและค่าธรรมเนียมที่ยังไม่รวมในราคา ตรวจขนาดสัญญาและขั้นต่ำก่อนใช้</small></details>
+<div class="panel"><div class="row"><div><small>Risk / Reward</small><b class="gold" id="rr"></b></div><div><small>ขนาด (lot)</small><b id="lots"></b></div></div><small id="risk"></small></div>
+<label>บันทึกเพิ่มเติม<input id="note" placeholder="เช่น 5M ปิดเหนือ swing high" maxlength="240"></label>
+<button id="save" class="primary wide">＋ บันทึกแผน</button><small id="mode"></small></div></div></section>
+<section hidden id="book"><div class="row"><h1>Trading Journal</h1><div class="tabs"><button id="out">ส่งออก JSON</button><button id="load">นำเข้า JSON</button><input type="file" id="file" hidden accept=".json"></div></div><p class="muted">เก็บในเบราว์เซอร์นี้เท่านั้น • ส่งออกแล้วนำเข้าเพื่อย้ายรายการไปอีกเครื่อง</p><div class="stats" id="stats"></div><div class="card"><div class="row"><h2>รายการทั้งหมด</h2><span id="count"></span></div><small>สถิติจากแผนที่ปิดแล้ว ยกเว้นรายการจำลอง • 1R คือเงินที่วางแผนเสี่ยงต่อครั้ง</small><div id="entries"></div></div></section>
+<footer>GOLD TRADE &nbsp; / &nbsp; V1.0 &nbsp; · &nbsp; เครื่องมือวางแผนด้วยตนเอง ไม่มีการส่งคำสั่งซื้อขาย</footer></main>
+<dialog id="modal"><div class="row"><h2>ตรวจเงื่อนไข</h2><button onclick="$('modal').close()">เสร็จ</button></div><p id="hint" class="muted"></p><div id="checks"></div><p class="gold" id="total"></p><small>คะแนนจากเช็กลิสต์ ไม่ใช่โอกาสชนะ</small></dialog>
+<script>
+const $=id=>document.getElementById(id), fmt=x=>x.toFixed(2)
+let demo=true,dir=1,tf=15,rows=[],plan,points
+try{rows=JSON.parse(localStorage.getItem('gt-v1')||'[]')}catch{}
+function tick(){$('clock').textContent='BKK  '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Bangkok'})}
+tick();setInterval(tick,1000)
+for(let [id,title,v] of [['entry','Entry',3551],['equity','ทุน (USD)',1000],['sl','Stop Loss',3545],['tp','Take Profit',3569],['pct','เสี่ยง (%)',1],['cost','ต้นทุน ($/oz)',0],['size','oz / lot',100],['step','ขั้น lot',0.01],['min','ขั้นต่ำ lot',0.01]]){
+$( ['size','step','min'].includes(id)?'extras':'fields').insertAdjacentHTML('beforeend','<label>'+title+'<input id="'+id+'" type="number" step="any" inputmode="decimal" value="'+v+'"></label>')}
+const rules=[['4H และ 1H สอดคล้องกับแผน',20],['ยืนยันโครงสร้าง BOS / MSS',15],['ระบุจุด Liquidity แล้ว',15],['มีโซน POI ชัดเจน',15],['แท่ง 5M ยืนยันการเข้า',15],['ตรวจข่าว USD และ DXY แล้ว',10],['ตรวจ Session และความผันผวน',5],['RR หลังต้นทุน ≥ 2',5]]
+$('checks').innerHTML=rules.map(([s,n],i)=>'<label><input type="checkbox" id="c'+i+'" '+(i===7?'disabled':'')+'>'+s+'<span>+'+n+'</span></label>').join('')
+function resetChecks(){for(let i=0;i<7;i++)$('c'+i).checked=false}
+function calc(){
+let [e,b,s,t,p,c,z,k,m]=['entry','equity','sl','tp','pct','cost','size','step','min'].map(id=>$(id).valueAsNumber)
+let d=(e-s)*dir+c,g=(t-e)*dir-c,r=g/d,l=Math.floor(b*p/100/d/z/k+1e-10)*k
+let ok=[e,b,s,t,p,z,k,m,g].every(v=>v>0&&isFinite(v))&&p<=100&&c>=0&&d>c&&isFinite(l)&&isFinite(r)
+plan=ok&&l>=m?{e,s,t,r,l,loss:d*l*z,dir,demo,tf,model:$('model').selectedIndex}:null
+$('rr').textContent=ok?'1:'+fmt(r):'—';$('lots').textContent=plan?Number(l.toFixed(8)):'—'
+$('risk').textContent=!ok?'ตรวจทุน ต้นทุน และตำแหน่ง SL / TP ตามฝั่งที่เลือก':!plan?'งบเสี่ยงต่ำกว่า lot ขั้นต่ำ':'เสี่ยงประมาณ $'+fmt(plan.loss)+' · เป้ากำไร $'+fmt(g*l*z)
+$('c7').checked=ok&&r>=2
+points=rules.reduce((a,[_,n],i)=>a+($('c'+i).checked?n:0),0)
+$('score').textContent=points+'/100';$('fill').style.width=points+'%'
+$('total').textContent=points+' / 100';$('status').textContent=(!plan?'ตรวจข้อมูลแผน':r<2?'RR ต่ำกว่าเกณฑ์ 1:2':!$('c4').checked||points<80?'รอยืนยันเพิ่มเติม':'ผ่านเกณฑ์เช็กลิสต์')+' · คะแนนประเมินเอง ไม่ใช่โอกาสชนะ'
+$('hint').textContent=['รอราคาย่อเข้า POI ตามเทรนด์ แล้วดู Sweep และ CHoCH','รอ Sweep จุดสูงหรือต่ำเดิม ปิดกลับกรอบ ยืนยัน MSS แล้ว Retest','รอปิดทะลุกรอบและทดสอบระดับเดิมอีกครั้ง'][$('model').selectedIndex]
+$('save').disabled=!plan;$('save').style.opacity=plan?1:.5
+$('mode').textContent=demo?'โหมดจำลอง • ไม่นับในสถิติ':'กรอกเองจากกราฟ • ตรวจราคาและเวลากับโบรกเกอร์'
+}
+$('review').onclick=()=>$('modal').showModal()
+document.oninput=calc;$('model').onchange=()=>{resetChecks();calc()}
+function side(n){if(n!==dir){resetChecks();for(let i of ['sl','tp'])$(i).value=''}dir=n;$('buy').className=n===1?'buy':'';$('sell').className=n===-1?'sell':'';calc()}
+$('buy').onclick=()=>side(1);$('sell').onclick=()=>side(-1)
+$('clear').onclick=()=>{for(let id of ['entry','sl','tp','note'])$(id).value='';resetChecks();calc()}
+const frames={1:'1m',5:'5m',15:'15m',60:'1H',240:'4H',1440:'1D'}
+function chart(){
+$('frames').replaceChildren()
+for(let key in frames){let b=document.createElement('button');b.textContent=frames[key];b.className=tf==key?'active':'';b.onclick=()=>{tf=+key;chart()};$('frames').append(b)}
+$('source').textContent=demo?'ตัวอย่าง • ข้อมูลสมมติ':'OANDA · TradingView'
+$('caption').textContent=demo?'ราคาและเวลาใช้สาธิตเท่านั้น':'ข้อมูลอาจล่าช้า • หากโหลดไม่ได้ให้เปิดกราฟเต็ม'
+$('sample').className=demo?'active':'';$('tv').className=demo?'':'active'
+let box=$('chart')
+if(!demo){
+box.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 28px)"></div><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">XAUUSD on TradingView</a></div>'
+let script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.async=true;script.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:tf===1440?'D':String(tf),timezone:'Asia/Bangkok',theme:'dark',style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:box.clientWidth<500,calendar:false});box.firstChild.append(script);return}
+draw()}
+function draw(){
+if(!demo||!$('chart').clientWidth)return
+let w=$('chart').clientWidth,h=$('chart').clientHeight,x=w-60,y=h-32,N=x<400?42:86,a=x/N,seed=41+tf,rand=()=>((seed=seed*16807%2147483647)/2147483647),Y=p=>y*(3570-p)/50
+let svg='<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="11" fill="#92a2b9">'
+for(let p=3525;p<3570;p+=5)svg+='<path d="M0 '+Y(p)+'h'+x+'" stroke="#222d3b"/><text x="'+(x+9)+'" y="'+(Y(p)+4)+'">'+p+'.00</text>'
+for(let i=0;i<x-22;i+=Math.max(65,x/6)){let dt=new Date(Math.round(i/a)*tf*60000);svg+='<path d="M'+i+' 0v'+y+'" stroke="#222d3b"/><text x="'+i+'" y="'+(h-8)+'">'+dt.toISOString().slice(...(tf>=60?[5,10]:[11,16]))+'</text>'}
+let path=[3529,3537,3533,3544,3535,3531,3546,3551,3544,3552,3562,3558,3563,3553,3549,3551],o=3529,line=''
+for(let i=0;i<N;i++){let f=i/(N-1)*15,j=Math.floor(f),v=i===N-1?3551:path[j]+(path[j+1]-path[j])*(f-j)+5*(rand()-.5),u=(i+.5)*a,color=v>o?'#43ceb0':'#ff7586',top=Math.min(Y(o),Y(v)),bot=Math.max(Y(o),Y(v))
+svg+='<g fill="'+color+'"><title>'+fmt(o)+' → '+fmt(v)+'</title><path stroke="'+color+'" d="M'+u+' '+(top-rand()*16)+'V'+(bot+rand()*16)+'"/><rect x="'+(u-a*.32)+'" width="'+a*.64+'" y="'+top+'" height="'+Math.max(1,bot-top)+'"/><rect opacity=".23" x="'+(u-a*.32)+'" width="'+a*.64+'" y="'+(y-18-rand()*16)+'" height="18"/></g>';o=v}
+svg+='<path d="M0 '+Y(o)+'h'+x+'" stroke="#f4c76b" stroke-dasharray="4 4"/><rect fill="#f4c76b" x="'+x+'" y="'+(Y(o)-10)+'" width="60" height="20" rx="3"/><text fill="#111" x="'+(x+6)+'" y="'+(Y(o)+4)+'">3551.00</text></svg>';$('chart').innerHTML=svg}
+window.onresize=draw
+function switchTo(v){if(demo===v)return;demo=v;$('clear').click();chart()}
+$('sample').onclick=()=>switchTo(true);$('tv').onclick=()=>switchTo(false)
+function persist(next){try{localStorage.setItem('gt-v1',JSON.stringify(next));rows=next;return true}catch{alert('บันทึกไม่ได้ กรุณาเปิดพื้นที่จัดเก็บของเบราว์เซอร์');return false}}
+function show(book){$('home').hidden=book;$('book').hidden=!book;$('desk').className=book?'':'active';$('journal').className=book?'active':'';if(book)render();else draw();window.scrollTo(0,0)}
+$('desk').onclick=()=>show(false);$('journal').onclick=()=>show(true)
+$('save').onclick=()=>{calc();if(plan&&persist([{...plan,points,note:$('note').value,time:Date.now(),result:null},...rows])){show(true);$('clear').click()}}
+function render(){
+let closed=rows.filter(q=>!q.demo&&q.result!==null),n=closed.length,sum=closed.reduce((a,q)=>a+q.result,0),win=closed.filter(q=>q.result>0)
+$('stats').innerHTML=[['ปิดแล้ว',n],['Win rate',n?fmt(win.length*100/n)+'%':'—'],['ผลสุทธิ',n?fmt(sum)+'R':'—'],['เฉลี่ยต่อไม้',n?fmt(sum/n)+'R':'—']].map(([s,v])=>'<div><small>'+s+'</small><b>'+v+'</b></div>').join('')
+$('count').textContent=rows.length+' รายการ';$('entries').textContent=rows.length?'':'ยังไม่มีแผน ลองสร้างแผนจากหน้าวางแผนเทรด'
+for(let q of rows){let el=document.createElement('article')
+el.innerHTML='<div class="row"><b class="'+(q.dir===1?'up">BUY':'dn">SELL')+' · '+frames[q.tf]+(q.demo?' · จำลอง':'')+'</b><small>'+new Date(q.time).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+' BKK</small></div><p></p><small></small><p style="white-space:pre-wrap"></p><div class="row" style="margin-top:10px"><button></button><button>ลบ</button></div>'
+el.children[1].textContent='Entry '+q.e+'  /  SL '+q.s+'  /  TP '+q.t
+el.children[2].textContent=$('model').options[q.model].text+' · '+q.points+'/100 · '+Number(q.l.toFixed(8))+' lot · เสี่ยง $'+fmt(q.loss)
+el.children[3].textContent=q.note
+let [end,del]=el.querySelectorAll('button');end.textContent=q.result===null?'ปิดแผน / ใส่ผล':'ผล '+fmt(q.result)+'R · แก้ไข'
+end.onclick=()=>{let v=prompt('กรอกกำไรหรือขาดทุนสุทธิ USD เช่น -5 หรือ 12.50 (เว้นว่างเพื่อเปิดแผนอีกครั้ง)',q.result===null?'':fmt(q.result*q.loss));if(v===null)return;if(!isFinite(+v/q.loss))return alert('กรอกตัวเลข');persist(rows.map(r=>r===q?{...q,result:v.trim()?+v/q.loss:null}:r));render()}
+del.onclick=()=>{if(confirm('ลบแผนนี้จากเครื่องนี้?')){persist(rows.filter(r=>r!==q));render()}};$('entries').append(el)}
+}
+$('out').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows)],{type:'application/json'}));a.download='gold-journal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async function(){if(!this.files.length)return;try{let data=JSON.parse(await this.files[0].text());if(!Array.isArray(data)||!data.every(q=>q&&['time','e','s','t','points','l','loss','tf'].every(k=>Number.isFinite(q[k]))&&q.loss>0&&frames[q.tf]&&[1,-1].includes(q.dir)&&[0,1,2].includes(q.model)&&typeof q.demo==='boolean'&&typeof q.note==='string'&&(q.result===null||Number.isFinite(q.result))))throw Error()
+let map=new Map(rows.map(q=>[q.time,q]));for(let q of data)if(!map.has(q.time)||map.get(q.time).result===null)map.set(q.time,q)
+if(persist([...map.values()].sort((a,b)=>b.time-a.time)))render()}catch{alert('ไฟล์ไม่ตรงรูปแบบ Gold Trade')}this.value=''}
+chart();calc()
+</script></html>
