@@ -35,7 +35,7 @@
 <label>บันทึกเพิ่มเติม<input id="note" placeholder="เช่น 5M ปิดเหนือ swing high" maxlength="240"></label>
 <button id="save" class="primary wide">＋ บันทึกแผน</button><small id="mode"></small></div></div></section>
 <section hidden id="book"><div class="row"><h1>Trading Journal</h1><div class="tabs"><button id="out">ส่งออก JSON</button><button id="load">นำเข้า JSON</button><input type="file" id="file" hidden accept=".json"></div></div><p class="muted">เก็บในเบราว์เซอร์นี้เท่านั้น • ส่งออกแล้วนำเข้าเพื่อย้ายรายการไปอีกเครื่อง</p><div class="stats" id="stats"></div><div class="card"><div class="row"><h2>รายการทั้งหมด</h2><span id="count"></span></div><small>สถิติจากแผนที่ปิดแล้ว ยกเว้นรายการจำลอง • 1R คือเงินที่วางแผนเสี่ยงต่อครั้ง</small><div id="entries"></div></div></section>
-<footer>GOLD TRADE &nbsp; / &nbsp; V2.0 &nbsp; · &nbsp; เครื่องมือวางแผนด้วยตนเอง ไม่มีการส่งคำสั่งซื้อขาย</footer></main>
+<footer>GOLD TRADE &nbsp; / &nbsp; V2.1 &nbsp; · &nbsp; เครื่องมือวางแผนด้วยตนเอง ไม่มีการส่งคำสั่งซื้อขาย</footer></main>
 <dialog id="modal"><div class="row"><h2>ตรวจเงื่อนไข</h2><button onclick="$('modal').close()">เสร็จ</button></div><p id="hint" class="muted"></p><div id="checks"></div><p class="gold" id="total"></p><small>คะแนนจากเช็กลิสต์ ไม่ใช่โอกาสชนะ</small></dialog>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>x.toFixed(2)
@@ -78,7 +78,13 @@ $('sample').className=demo?'active':'';$('tv').className=demo?'':'active'
 let box=$('chart')
 if(!demo){
 box.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 28px)"></div><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">XAUUSD on TradingView</a></div>'
-let script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.async=true;script.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:tf===1440?'D':String(tf),timezone:'Asia/Bangkok',theme:'dark',style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:box.clientWidth<500,calendar:false});let frame=document.createElement('iframe');frame.title='TradingView OANDA XAUUSD';frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');frame.srcdoc='<style>html,body{margin:0;height:100%;background:#111821}a{color:#aacafa}</style>'+box.innerHTML.replace('</div></div>','</div></div>');frame.srcdoc=frame.srcdoc.replace('</a></div>','</a>'+script.outerHTML+'</div>');box.replaceChildren(frame);return}
+let frame=document.createElement('iframe')
+frame.title='TradingView OANDA XAUUSD'
+frame.style.height='calc(100% - 28px)'
+let config={autosize:true,symbol:'OANDA:XAUUSD',interval:tf===1440?'D':String(tf),timezone:'Asia/Bangkok',theme:'dark',style:'1',allow_symbol_change:false,hide_side_toolbar:box.clientWidth<500,width:'100%',height:'100%',utm_source:location.hostname,utm_medium:'widget',utm_campaign:'advanced-chart','page-uri':location.origin+location.pathname}
+frame.src='https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#'+encodeURIComponent(JSON.stringify(config))
+box.firstChild.firstChild.replaceWith(frame)
+return}
 draw()}
 function draw(){
 if(!demo||!$('chart').clientWidth)return
