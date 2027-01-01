@@ -2,9 +2,28 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0e14;color:#eff3fc;font:15px/1.5 system-ui,sans-serif;--gold:#f4c76b;--line:#26303c;--dim:#98a7bb;--up:#46d4ac;--dn:#ff7685;color-scheme:dark}header{border-bottom:1px solid var(--line);background:#10151d}main,.bar{width:min(1320px,94%);margin:auto}.bar,.row,nav,.pair{display:flex;align-items:center;gap:12px}.bar,.row{justify-content:space-between}.bar{min-height:74px}.logo{font-size:21px;font-weight:700;letter-spacing:-.7px;display:flex;gap:10px;align-items:center}.gold,a{color:var(--gold)}button,input,select,.btn{font:inherit;color:inherit;background:#191f2a;border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-width:0}button,.btn,a{cursor:pointer;text-decoration:none}button:hover,.btn:hover,input:focus,select:focus{border-color:var(--gold)}nav button{background:none;border-color:transparent;color:var(--dim)}.active{color:var(--gold);background:#30291e}main{padding:26px 0 60px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.6px}h2{font-size:18px}small,label,.muted,footer{color:var(--dim);font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:18px;margin:20px 0}.card,dialog{background:#111821;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card+.card{margin-top:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}input,select{width:100%;margin-top:5px;background:#0c121a;font-size:16px;color:white}label{display:block}.wide{width:100%;margin-top:14px}.primary{background:var(--gold);color:#181713;font-weight:700}.buy{background:#153932;color:var(--up);border-color:#287d69}.sell{background:#43242d;color:var(--dn);border-color:#923d4a}.pair>*{flex:1}.pair{margin:14px 0}.up{color:var(--up)}.dn{color:var(--dn)}#chart{height:clamp(385px,51vh,620px);margin:15px -6px;position:relative;overflow:hidden}#chart iframe{width:100%;height:100%;border:0}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{padding:7px 11px;font-size:14px}.row{flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stats div,.panel{padding:13px;border-radius:10px;background:#0b1119;border:1px solid var(--line)}.stats b,.panel b{display:block;font:600 21px/1.6 ui-monospace,monospace}.panel{margin:14px 0}.meter{background:#293341;height:6px;border-radius:5px;margin:10px 0}.meter div{height:100%;background:var(--gold);border-radius:5px}dialog{width:min(450px,95%);color:inherit}dialog::backdrop{background:#000a}#checks label{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:inherit}#checks input{width:19px;height:19px;accent-color:var(--gold);margin:0}#checks span{margin-left:auto;color:var(--gold)}#entries article{border-top:1px solid var(--line);padding:16px 0}footer{text-align:center;margin-top:24px}summary{cursor:pointer;color:var(--dim);font-size:14px}details{margin:12px 0}#note{overflow-wrap:anywhere}#entries{overflow-wrap:anywhere}.chip{border:1px solid #67502b;background:#30291e;color:var(--gold);padding:4px 10px;border-radius:20px;font-size:12px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.bar{flex-wrap:wrap;padding:12px 0}.card{padding:15px}#chart{height:420px}}@media(max-width:630px){nav{order:3;width:100%;gap:4px}nav button{flex:1}.stats{grid-template-columns:1fr 1fr}h1{font-size:22px}main{padding-top:16px}.bar{gap:6px}.logo{font-size:18px}#chart{height:345px}.row{gap:8px}.grid{margin-top:12px}#clock{font-size:12px}.tabs button{padding:8px 10px}}
+.controls,.agrid{display:grid;gap:14px;align-items:end;grid-template-columns:minmax(0,1fr) auto auto;margin-bottom:12px}.agrid{grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);align-items:stretch}#ai p{margin:9px 0;line-height:1.7}#ai .stats b{font-family:inherit}#aiTab:not(.active){color:var(--gold);border-color:#735b32}#ai details{max-width:78ch}#ai .card{overflow-wrap:anywhere}@media(max-width:960px){.agrid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label{grid-column:1/-1}}@media(max-width:760px){nav{width:100%;order:3;gap:2px}nav button{flex:1;font-size:13px;padding:10px 2px}.controls button{font-size:14px;padding:10px 4px}.bar{padding:10px 0}#ai .card{padding:12px}}@media(max-width:400px){nav button{font-size:12px}}
 </style>
-<header><div class="bar"><div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><path fill="#f4c76b" d="M1 32 17 5h7L8 32zm12 0L26 10l4 7-9 15zm13 0 6-11 7 11z"/></svg>Gold Trade</div><nav><button id="desk" class="active">วางแผนเทรด</button><button id="journal">บันทึกการเทรด</button></nav><small id="clock"></small></div></header>
-<main><section id="home"><div class="row"><div><h1>XAUUSD <span class="gold">/</span> Gold Spot</h1><small>Gold vs US Dollar · USD / oz</small></div><div class="tabs"><button id="sample" class="active">กราฟจำลอง</button><button id="tv">TradingView ↗</button></div></div>
+<header><div class="bar"><div class="logo"><svg width="35" height="35" viewBox="0 0 40 40"><path fill="#f4c76b" d="M1 32 17 5h7L8 32zm12 0L26 10l4 7-9 15zm13 0 6-11 7 11z"/></svg>Gold Trade</div><nav><button id="desk" class="active">วางแผนเทรด</button><button id="journal">บันทึกการเทรด</button><button id="aiTab">✦ AI วิเคราะห์</button></nav><small id="clock"></small></div></header>
+<main><section id="ai" hidden>
+<div class="row"><div><small class="gold">XAUUSD &nbsp; / &nbsp; LOCAL MACHINE LEARNING</small><h1>วิเคราะห์กราฟทองคำ</h1></div><button id="example">ลองข้อมูลจำลอง</button></div>
+<div class="card" style="margin:16px 0">
+<div class="controls"><label>คีย์ Twelve Data สำหรับ XAU/USD<input id="token" type="password" placeholder="API key" autocomplete="off" spellcheck="false"></label><button class="primary" id="fetchbars">ดึงข้อมูลและวิเคราะห์</button><button id="pick">นำเข้า CSV 5M</button><input hidden type="file" id="csv" accept=".csv,.txt"></div>
+<small>ส่งคีย์ตรงไปยัง Twelve Data เมื่อกดดึงข้อมูลเท่านั้น • ไม่บันทึกคีย์ • ต้องมีสิทธิ์เข้าถึงทองคำราย 5 นาที <a href="https://twelvedata.com/" target="_blank" rel="noreferrer">Twelve Data ↗</a></small>
+<details><summary>วิธีใช้ CSV และหลักการวิเคราะห์</summary><p>ส่งออก XAUUSD กรอบ 5 นาทีจาก TradingView โดยใช้เวลาเปิดแท่ง Unix หรือ ISO พร้อมเขตเวลา (หากไม่มีเขตเวลาจะถือเป็น UTC) ใช้หัวคอลัมน์ time,open,high,low,close อย่างน้อย 300 แท่งปิด แนะนำ 1,500 แท่ง ระบบอ่านล่าสุดไม่เกิน 5,000 แท่งในเครื่อง โปรดตรวจสัญลักษณ์ก่อนนำเข้า</p>
+<p>k-NN เปรียบเทียบการเปลี่ยนราคา 1, 3 และ 12 แท่ง ระยะจาก EMA20 ขนาดตัวแท่งและช่วงราคา ปรับด้วย ATR14 คัด 20 ช่วงที่คล้ายที่สุดแล้วดูผลหลัง 15 นาที งดนับช่วงที่ราคากระโดดข้ามเวลา ทิศทางขึ้นหรือลงต้องมีอย่างน้อย 12 จาก 20 ช่วงและค่ามัธยฐานเกิน 0.25 ATR ตัวเลขนี้เป็นสถิติย้อนหลัง ยังไม่ผ่านการทดสอบผลตอบแทนจริง</p>
+<p>ใช้ EMA9 เทียบ EMA20 และตำแหน่งราคาปิดวัดแนวโน้มแต่ละกรอบ แนวรับและต้านคือจุดต่ำและสูงของ 20 แท่งก่อนหน้า กราฟนี้ใช้ข้อมูลแยกจาก TradingView ราคาอาจต่างกัน</p></details>
+<p id="msg" role="status" class="gold"></p></div>
+<div id="answer" hidden><div class="row"><span id="origin" class="chip"></span><small id="stamp"></small></div>
+<div id="signals" class="stats"></div>
+<div class="agrid"><div class="card"><div class="row"><h2 id="price"></h2><div class="tabs" id="zoom"></div></div>
+<canvas id="plot" style="display:block;width:100%;height:310px;margin-top:12px"></canvas>
+<div class="row"><span id="floor" class="up"></span><span id="ceiling" class="dn"></span></div><p id="event" class="muted"></p></div>
+<div class="card" style="margin:0"><div class="row"><h2>มุมมอง 15 นาที</h2><span class="chip">k-NN</span></div><h1 id="bias"></h1><p id="why"></p><div class="meter" style="background:var(--dn)"><div id="green" style="background:var(--up)"></div></div><small id="votes"></small><div class="panel"><div class="gold">เงื่อนไขที่ต้องจับตา</div><p id="watch"></p></div><small>ใช้ประกอบการวิเคราะห์ • ไม่รวมข่าว สเปรด หรือค่าธรรมเนียม • ไม่ส่งคำสั่งซื้อขาย</small></div></div>
+<div class="card" style="margin-top:16px"><h2>ตรวจย้อนหลังตามลำดับเวลา</h2><p id="audit"></p><small>ทดสอบทุก 3 แท่งในช่วงท้าย ใช้เฉพาะข้อมูลก่อนจุดพยากรณ์ นับเฉพาะรอบที่มีทิศทางชัด วัดทิศทางราคาปิด ไม่ใช่ผลกำไรจากการเทรด</small></div></div>
+<div class="card" id="intro"><h2>เริ่มจากแท่งเทียน 5 นาที</h2><p class="muted">เลือกแหล่งข้อมูลด้านบนเพื่อดูกราฟ แนวรับ แนวต้าน และสถิติของช่วงราคาที่คล้ายกัน หรือกดลองข้อมูลจำลองเพื่อดูวิธีอ่านผล</p></div>
+</section>
+<section id="home"><div class="row"><div><h1>XAUUSD <span class="gold">/</span> Gold Spot</h1><small>Gold vs US Dollar · USD / oz</small></div><div class="tabs"><button id="sample" class="active">กราฟจำลอง</button><button id="tv">TradingView ↗</button></div></div>
 <div class="grid"><div><div class="card"><div class="row"><div class="tabs" id="frames"></div><span id="source" class="chip"></span></div><div id="chart"></div><div class="row"><small id="caption"></small><a href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">เปิดกราฟเต็ม ↗</a></div></div>
 <div class="card"><div class="row"><h2>Setup Score <span class="gold" id="score"></span></h2><button id="review">ตรวจเงื่อนไข →</button></div><div class="meter"><div id="fill"></div></div><small id="status"></small></div></div>
 <div class="card" style="margin:0"><div class="row"><h2>แผนเทรด</h2><button id="clear">ล้างค่า</button></div>
@@ -16,7 +35,7 @@
 <label>บันทึกเพิ่มเติม<input id="note" placeholder="เช่น 5M ปิดเหนือ swing high" maxlength="240"></label>
 <button id="save" class="primary wide">＋ บันทึกแผน</button><small id="mode"></small></div></div></section>
 <section hidden id="book"><div class="row"><h1>Trading Journal</h1><div class="tabs"><button id="out">ส่งออก JSON</button><button id="load">นำเข้า JSON</button><input type="file" id="file" hidden accept=".json"></div></div><p class="muted">เก็บในเบราว์เซอร์นี้เท่านั้น • ส่งออกแล้วนำเข้าเพื่อย้ายรายการไปอีกเครื่อง</p><div class="stats" id="stats"></div><div class="card"><div class="row"><h2>รายการทั้งหมด</h2><span id="count"></span></div><small>สถิติจากแผนที่ปิดแล้ว ยกเว้นรายการจำลอง • 1R คือเงินที่วางแผนเสี่ยงต่อครั้ง</small><div id="entries"></div></div></section>
-<footer>GOLD TRADE &nbsp; / &nbsp; V1.0 &nbsp; · &nbsp; เครื่องมือวางแผนด้วยตนเอง ไม่มีการส่งคำสั่งซื้อขาย</footer></main>
+<footer>GOLD TRADE &nbsp; / &nbsp; V2.0 &nbsp; · &nbsp; เครื่องมือวางแผนด้วยตนเอง ไม่มีการส่งคำสั่งซื้อขาย</footer></main>
 <dialog id="modal"><div class="row"><h2>ตรวจเงื่อนไข</h2><button onclick="$('modal').close()">เสร็จ</button></div><p id="hint" class="muted"></p><div id="checks"></div><p class="gold" id="total"></p><small>คะแนนจากเช็กลิสต์ ไม่ใช่โอกาสชนะ</small></dialog>
 <script>
 const $=id=>document.getElementById(id), fmt=x=>x.toFixed(2)
@@ -59,7 +78,7 @@ $('sample').className=demo?'active':'';$('tv').className=demo?'':'active'
 let box=$('chart')
 if(!demo){
 box.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:calc(100% - 28px)"></div><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">XAUUSD on TradingView</a></div>'
-let script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.async=true;script.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:tf===1440?'D':String(tf),timezone:'Asia/Bangkok',theme:'dark',style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:box.clientWidth<500,calendar:false});box.firstChild.append(script);return}
+let script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.async=true;script.textContent=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:tf===1440?'D':String(tf),timezone:'Asia/Bangkok',theme:'dark',style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:box.clientWidth<500,calendar:false});let frame=document.createElement('iframe');frame.title='TradingView OANDA XAUUSD';frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');frame.srcdoc='<style>html,body{margin:0;height:100%;background:#111821}a{color:#aacafa}</style>'+box.innerHTML.replace('</div></div>','</div></div>');frame.srcdoc=frame.srcdoc.replace('</a></div>','</a>'+script.outerHTML+'</div>');box.replaceChildren(frame);return}
 draw()}
 function draw(){
 if(!demo||!$('chart').clientWidth)return
@@ -75,7 +94,7 @@ window.onresize=draw
 function switchTo(v){if(demo===v)return;demo=v;$('clear').click();chart()}
 $('sample').onclick=()=>switchTo(true);$('tv').onclick=()=>switchTo(false)
 function persist(next){try{localStorage.setItem('gt-v1',JSON.stringify(next));rows=next;return true}catch{alert('บันทึกไม่ได้ กรุณาเปิดพื้นที่จัดเก็บของเบราว์เซอร์');return false}}
-function show(book){$('home').hidden=book;$('book').hidden=!book;$('desk').className=book?'':'active';$('journal').className=book?'active':'';if(book)render();else draw();window.scrollTo(0,0)}
+function show(book){$('ai').hidden=true;$('aiTab').className='';$('token').value='';$('home').hidden=book;$('book').hidden=!book;$('desk').className=book?'':'active';$('journal').className=book?'active':'';if(book)render();else draw();window.scrollTo(0,0)}
 $('desk').onclick=()=>show(false);$('journal').onclick=()=>show(true)
 $('save').onclick=()=>{calc();if(plan&&persist([{...plan,points,note:$('note').value,time:Date.now(),result:null},...rows])){show(true);$('clear').click()}}
 function render(){
@@ -96,5 +115,154 @@ $('load').onclick=()=>$('file').click()
 $('file').onchange=async function(){if(!this.files.length)return;try{let data=JSON.parse(await this.files[0].text());if(!Array.isArray(data)||!data.every(q=>q&&['time','e','s','t','points','l','loss','tf'].every(k=>Number.isFinite(q[k]))&&q.loss>0&&frames[q.tf]&&[1,-1].includes(q.dir)&&[0,1,2].includes(q.model)&&typeof q.demo==='boolean'&&typeof q.note==='string'&&(q.result===null||Number.isFinite(q.result))))throw Error()
 let map=new Map(rows.map(q=>[q.time,q]));for(let q of data)if(!map.has(q.time)||map.get(q.time).result===null)map.set(q.time,q)
 if(persist([...map.values()].sort((a,b)=>b.time-a.time)))render()}catch{alert('ไฟล์ไม่ตรงรูปแบบ Gold Trade')}this.value=''}
+const minute=60000, stepMs=5*minute
+function group(bars,n){
+ if(n===1)return bars
+ let a=[]
+ for(let i=0;i<=bars.length-n;i++){
+ let b=bars[i],last=bars[i+n-1]
+ if(b.t%(n*stepMs)||last.t-b.t!==(n-1)*stepMs)continue
+ let seg=bars.slice(i,i+n)
+ a.push({t:b.t,o:b.o,h:Math.max(...seg.map(v=>v.h)),l:Math.min(...seg.map(v=>v.l)),c:last.c});i+=n-1}
+ return a
+}
+function inputs(a){
+ let slow=a[0].c,fast=slow,rs=[]
+ return a.map(({c,o,h,l,t},i)=>{
+ slow+=(c-slow)*2/21;fast+=(c-fast)*2/10
+ let prev=i?a[i-1].c:o
+ rs.push(Math.max(h-l,Math.abs(h-prev),Math.abs(l-prev)));if(rs.length>14)rs.shift()
+ let atr=rs.reduce((s,x)=>s+x,0)/rs.length
+ let vector=i>=20&&atr>0&&t-a[i-14].t===14*stepMs?[c-prev,c-a[i-3].c,c-a[i-12].c,c-slow,c-o,h-l].map(x=>x/atr):null
+ return {c,t,atr,vector,trend:fast>slow&&c>fast?1:fast<slow&&c<fast?-1:0}
+ })
+}
+function forecast(a,i){
+ let target=a[i],dist=[]
+ if(!target.vector)return null
+ for(let j=20;j<=i-6;j++){
+ let b=a[j];if(!b.vector||a[j+3].t-b.t!==3*stepMs)continue
+ let d=b.vector.reduce((s,x,k)=>s+(x-target.vector[k])**2,0)
+ dist.push({j,d,r:(a[j+3].c-b.c)/b.atr})
+ }
+ dist.sort((p,q)=>p.d-q.d)
+ let hits=[]
+ for(let p of dist){if(hits.every(x=>Math.abs(x.j-p.j)>=3))hits.push(p);if(hits.length===20)break}
+ if(hits.length<20)return null
+ let r=hits.map(x=>x.r).sort((x,y)=>x-y),mid=(r[9]+r[10])/2,up=r.filter(x=>x>0).length,down=r.filter(x=>x<0).length
+ return {up,down,mid,delta:mid*target.atr,sign:up>=12&&mid>.25?1:down>=12&&mid<-.25?-1:0}
+}
+function parseTime(s){
+ s=String(s).trim()
+ if(/^\d{10}(\d{3})?$/.test(s))return +s*(s.length===10?1000:1)
+ if(!/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d/.test(s))return NaN
+ return Date.parse(s.replace(' ','T')+(/Z$|[+-]\d\d:?\d\d$/i.test(s)?'':'Z'))
+}
+function readRows(values){
+ let map=new Map()
+ for(let b of values){
+ let t=parseTime(b.datetime??b.time),[o,h,l,c]=['open','high','low','close'].map(k=>Number(b[k]))
+ if(!Number.isFinite(t)||t%stepMs||![o,h,l,c].every(x=>Number.isFinite(x)&&x>0)||l>Math.min(o,c)||h<Math.max(o,c)||t>Date.now()+stepMs)throw Error('ตรวจรูปแบบเวลา UTC และราคา OHLC ของแท่ง 5 นาที')
+ if(t+stepMs<=Date.now())map.set(t,{t,o,h,l,c})
+ }
+ let a=[...map.values()].sort((a,b)=>a.t-b.t).slice(-5000)
+ if(a.length<300)throw Error('ต้องใช้แท่งปิดอย่างน้อย 300 แท่ง พบ '+a.length+' แท่ง')
+ if(a.filter((b,i)=>i&&b.t-a[i-1].t===stepMs).length<a.length*.9)throw Error('ข้อมูลขาดช่วงมากหรือไม่ใช่กรอบ 5 นาที')
+ return a
+}
+function csvRows(raw){
+ let lines=raw.trim().split(/\r?\n/),sep=lines[0].includes(';')?';':lines[0].includes('\t')?'\t':','
+ let split=s=>s.split(sep).map(x=>x.replaceAll('"','').trim()),cols=split(lines.shift().toLowerCase())
+ let keys=['time','open','high','low','close'],ix=keys.map(k=>cols.indexOf(k==='time'&&cols.includes('datetime')?'datetime':k))
+ if(ix.includes(-1))throw Error('ต้องมีคอลัมน์ time,open,high,low,close')
+ return readRows(lines.filter(s=>s.trim()).map(s=>{let v=split(s);return Object.fromEntries(keys.map((k,i)=>[k,v[ix[i]]]))}))
+}
+function dummy(){
+ let seed=798,r=()=>((seed=seed*16807%2147483647)/2147483647),c=3540
+ return Array.from({length:1440},(_,i)=>{let o=c;c+=Math.sin(i/18)*.32+(r()-.5)*3;return {t:Date.UTC(2026,0,5)+i*stepMs,o,h:Math.max(o,c)+r(),l:Math.min(o,c)-r(),c}})
+}
+function auditTrail(a){
+ let n=0,hits=0,all=0
+ for(let i=a.length-4;i>=Math.max(150,a.length-181);i-=3){
+ if(a[i+3].t-a[i].t!==3*stepMs)continue
+ let f=forecast(a,i);if(!f)continue;all++;if(!f.sign)continue
+ n++;if((a[i+3].c-a[i].c)*f.sign>0)hits++}
+ return {n,hits,all}
+}
+
+let sets={},zoom=5,sourceName='',requestId=0
+const lastOf=a=>a[a.length-1],bkk=t=>new Date(t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Bangkok'})
+function openAI(){
+ $('book').hidden=$('home').hidden=true;$('ai').hidden=false
+ $('desk').className=$('journal').className='';$('aiTab').className='active';window.scrollTo(0,0);paint()
+}
+$('aiTab').onclick=openAI
+function paint(){
+ if($('ai').hidden||$('answer').hidden||!sets[zoom])return
+ let canvas=$('plot'),w=canvas.clientWidth,h=310,d=Math.min(2,devicePixelRatio||1)
+ if(!w)return
+ canvas.width=w*d;canvas.height=h*d
+ let g=canvas.getContext('2d');g.scale(d,d)
+ let bars=sets[zoom].slice(w<450?-32:-72),b=lastOf(bars),prev=bars.slice(-21,-1)
+ let lo=Math.min(...prev.map(q=>q.l)),hi=Math.max(...prev.map(q=>q.h))
+ let max=Math.max(...bars.map(q=>q.h)),min=Math.min(...bars.map(q=>q.l)),y=p=>20+(max-p)/(max-min||1)*(h-65),end=w-64,dx=end/bars.length
+ function line(v,col,dashed=false){
+ g.strokeStyle=col;g.setLineDash(dashed?[4,4]:[]);g.beginPath();g.moveTo(0,y(v));g.lineTo(end,y(v));g.stroke();g.setLineDash([]);g.fillStyle=col;g.font='12px monospace';g.fillText(fmt(v),end+5,y(v)+4)}
+ for(let j=0;j<=4;j++){let v=min+(max-min)*j/4;if(Math.min(Math.abs(y(v)-y(lo)),Math.abs(y(v)-y(hi)))>16)line(v,'#526176')}
+ bars.forEach(({o,h,l,c},i)=>{let x=(i+.5)*dx;g.strokeStyle=g.fillStyle=c>=o?'#46d4ac':'#ff7685';g.beginPath();g.moveTo(x,y(h));g.lineTo(x,y(l));g.stroke();g.fillRect(x-dx*.31,Math.min(y(o),y(c)),dx*.62,Math.max(1,Math.abs(y(o)-y(c))))})
+ line(lo,'#46d4ac',true);line(hi,'#ff7685',true)
+ g.fillStyle='#98a7bb';g.font='11px system-ui';g.fillText(bkk(bars[0].t),0,h-8);g.textAlign='right';g.fillText(bkk(b.t)+' BKK',w,h-8)
+ $('price').textContent=frames[zoom]+' · '+fmt(b.c)+' USD'
+ $('floor').textContent='แนวรับ '+fmt(lo);$('ceiling').textContent='แนวต้าน '+fmt(hi)
+ $('event').textContent=b.c>hi?'ปิดเหนือจุดสูงสุดเดิม':b.c<lo?'ปิดต่ำกว่าจุดต่ำสุดเดิม':b.l<lo&&b.h>hi?'กวาดทั้งสองฝั่งและปิดในกรอบ':b.l<lo?'Sweep ด้านล่างแล้วปิดในกรอบ':b.h>hi?'Sweep ด้านบนแล้วปิดในกรอบ':'แท่งล่าสุดยังอยู่ในกรอบ 20 แท่ง'
+ $('zoom').replaceChildren()
+ for(let n of [5,15,60]){let btn=document.createElement('button');btn.textContent=frames[n];btn.className=zoom===n?'active':'';btn.onclick=()=>{zoom=n;paint()};$('zoom').append(btn)}
+}
+window.addEventListener('resize',paint)
+function analyze(bars,name){
+ let a=inputs(bars),b=lastOf(a),f=forecast(a,a.length-1)
+ sets={5:bars,15:group(bars,3),60:group(bars,12)}
+ if(sets[60].length<21||sets[15].length<21)throw Error('แท่งที่ครบชั่วโมงไม่พอ กรุณาเพิ่มข้อมูล')
+ zoom=5;sourceName=name
+ let mock=name==='จำลอง',age=Date.now()-(b.t+stepMs),stale=!mock&&age>2*stepMs
+ $('origin').textContent=name+' · '+bars.length+' แท่ง'+(mock?' • ห้ามใช้เทรด':stale?' • ข้อมูลเก่า':'')
+ $('stamp').textContent='ปิดล่าสุด '+bkk(b.t+stepMs)+' BKK'
+ let trends=[]
+ $('signals').innerHTML=[60,15,5].map(n=>{
+ let v=lastOf(inputs(sets[n])),s=v.trend;trends.push(s)
+ return '<div><small>'+frames[n]+' · EMA 9/20</small><b class="'+(s>0?'up':s<0?'dn':'gold')+'">'+(s>0?'ขาขึ้น':s<0?'ขาลง':'พักตัว')+'</b><small>ปิด '+bkk(v.t+n*minute)+'</small></div>'}).join('')+'<div><small>ATR 14 · 5m</small><b>'+fmt(b.atr)+'</b><small>USD / oz</small></div>'
+ let sign=f?.sign||0
+ $('bias').textContent=(stale?'ย้อนหลัง · ':'')+(sign>0?'เอนขึ้น':sign<0?'เอนลง':f?'ยังไม่ชัด':'รอข้อมูลต่อเนื่อง')
+ $('bias').className=sign>0?'up':sign<0?'dn':'gold'
+ $('why').textContent=f?'ค่ามัธยฐานการเปลี่ยนแปลงเทียบกับความผันผวนปัจจุบัน '+(f.delta>0?'+':'')+fmt(f.delta)+' USD':'ข้อมูลไม่พอหรือแท่งล่าสุดขาดช่วง'
+ $('green').parentElement.hidden=!f
+ if(f){$('green').style.width=f.up*5+'%';$('green').parentElement.style.background='linear-gradient(to left,var(--dn) '+f.down*5+'%,#546173 0)'}
+ $('votes').textContent=f?'ใน 20 ช่วงที่คล้ายกัน ขึ้น '+f.up+' · ลง '+f.down+' · เท่าเดิม '+(20-f.up-f.down):''
+ let prev=bars.slice(-21,-1),lo=fmt(Math.min(...prev.map(q=>q.l))),hi=fmt(Math.max(...prev.map(q=>q.h)))
+ $('watch').textContent=stale?'ข้อมูลเกิน 10 นาที ตรวจเวลาตลาดและดึงข้อมูลใหม่ก่อนใช้':!sign||!trends.every(s=>s===sign)?'รอทิศทางสอดคล้องกัน ดูกรอบ 5M '+lo+' – '+hi:sign>0?'ดูการปิด 5M เหนือ '+hi+' และย่อทดสอบ หากปิดต่ำกว่า '+lo+' ให้ยกเลิกมุมมองขึ้น':'ดูการปิด 5M ต่ำกว่า '+lo+' และเด้งทดสอบ หากปิดเหนือ '+hi+' ให้ยกเลิกมุมมองลง'
+ const {n,hits,all}=auditTrail(a)
+ $('audit').textContent='ทิศทางถูก '+hits+' จาก '+n+' ครั้ง · ไม่มีสัญญาณชัด '+(all-n)+' ครั้ง'+(mock?' • ข้อมูลจำลองเท่านั้น':'')
+ $('intro').hidden=true;$('answer').hidden=false;$('msg').textContent=mock?'ข้อมูลสังเคราะห์ ใช้ทดสอบหน้าจอเท่านั้น':stale?'ข้อมูลเก่า • แสดงเพื่อศึกษาย้อนหลังเท่านั้น':'ผล ณ เวลาดึงข้อมูล • ไม่มีการรีเฟรชอัตโนมัติ'
+ paint()
+}
+setInterval(()=>{if(!$('answer').hidden&&sourceName!=='จำลอง'&&Date.now()-lastOf(sets[5]).t>3*stepMs&&!$('origin').textContent.includes('ข้อมูลเก่า'))analyze(sets[5],sourceName)},15000)
+async function runAI(name,get){
+ const id=++requestId;$('answer').hidden=true;$('intro').hidden=true;$('msg').textContent='กำลังอ่านแท่งเทียน…'
+ try{let bars=await get();if(id===requestId)analyze(bars,name)}
+ catch(e){if(id===requestId)$('msg').textContent=e.name==='TimeoutError'||e instanceof TypeError?'เชื่อมต่อไม่ได้ ลองอีกครั้งหรือใช้ CSV':e.message}
+}
+$('example').onclick=()=>runAI('จำลอง',dummy)
+$('pick').onclick=()=>$('csv').click()
+$('csv').onchange=function(){let file=this.files[0];this.value='';if(file)runAI('CSV · ตรวจสัญลักษณ์เอง',async()=>{if(file.size>10000000)throw Error('เลือก CSV ขนาดไม่เกิน 10 MB');return csvRows(await file.text())})}
+$('fetchbars').onclick=()=>runAI('Twelve Data · XAU/USD',async()=>{
+ let key=$('token').value.trim()
+ if(!key)throw Error('กรอกคีย์ Twelve Data หรือเลือกนำเข้า CSV 5M')
+ let res=await fetch('https://api.twelvedata.com/time_series?symbol=XAU%2FUSD&interval=5min&outputsize=1500&timezone=UTC&apikey='+encodeURIComponent(key),{referrerPolicy:'no-referrer',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(18000)})
+ let json=await res.json()
+ if(!res.ok||!Array.isArray(json.values))throw Error('Twelve Data รหัส '+(Number(json.code)||res.status)+' • ตรวจคีย์ โควตา และสิทธิ์ XAU/USD หรือใช้ CSV')
+ if(json.meta?.symbol!=='XAU/USD'||json.meta?.interval!=='5min')throw Error('แหล่งข้อมูลไม่ตรง XAU/USD 5M')
+ return readRows(json.values)
+})
+
 chart();calc()
 </script></html>
